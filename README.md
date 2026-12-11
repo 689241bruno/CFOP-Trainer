@@ -2,9 +2,11 @@
 
 # CFOP-Treiner
 
+Aplicação web desenvolvida para auxiliar no aprendizado, visualização e memorização de algoritmos do método **CFOP** (F2L, OLL e PLL) para cubo mágico 3x3x3.
+
+
 <img width="1290" height="763" alt="image" src="https://github.com/user-attachments/assets/80662b88-1727-4dc5-a176-37d4927e57b5" />
 
-Aplicação web desenvolvida para auxiliar no aprendizado, visualização e memorização de algoritmos do método **CFOP** (F2L, OLL e PLL) para cubo mágico 3x3x3.
 
 ## Funcionalidades
 
