@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Alg } from "cubing/alg";
 import { TwistyPlayer } from "cubing/twisty";
 import type { Category } from "../types/cube";
 
@@ -12,7 +13,7 @@ interface CubeDiagramProps {
 export function CubeDiagram({
   notation,
   category,
-  size = 140,
+  size = 165,
   className = "",
 }: CubeDiagramProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -21,28 +22,40 @@ export function CubeDiagram({
     const container = containerRef.current;
     if (!container) return;
 
-    container.innerHTML = "";
+    container.replaceChildren();
+
+    const cleanAlg = notation.trim();
+
+    let setupAlg = "";
+    try {
+      const inverseAlg = new Alg(cleanAlg).invert();
+      setupAlg = new Alg("x2").concat(inverseAlg).toString();
+    } catch {
+      setupAlg = "";
+    }
 
     const player = new TwistyPlayer({
       puzzle: "3x3x3",
-      alg: notation,
+      alg: cleanAlg,
+      experimentalSetupAlg: setupAlg,
+      visualization: "3D",
       experimentalStickering: "full",
-
+      hintFacelets: "none",
+      backView: "none",
       background: "none",
       viewerLink: "none",
-      hintFacelets: "none",
     });
 
-    player.style.width = `${size}px`;
-    player.style.height = `${size}px`;
+    player.style.width = "100%";
+    player.style.height = "100%";
     player.style.display = "block";
 
     container.appendChild(player);
 
     return () => {
-      container.innerHTML = "";
+      container.replaceChildren();
     };
-  }, [notation, category, size]);
+  }, [notation, category]);
 
   return (
     <div
