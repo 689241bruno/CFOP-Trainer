@@ -1,6 +1,6 @@
 
 
-# CFOP-Treiner
+# CFOP-Trainer
 
 Aplicação web desenvolvida para auxiliar no aprendizado, visualização e memorização de algoritmos do método **CFOP** (F2L, OLL e PLL) para cubo mágico 3x3x3.
 
