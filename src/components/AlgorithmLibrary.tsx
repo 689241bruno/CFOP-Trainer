@@ -26,6 +26,7 @@ export function AlgorithmLibrary() {
     "ALL",
   );
   const [search, setSearch] = useState("");
+  const [showVariations, setShowVariations] = useState(false);
   const [statusMap, setStatusMap] = useState<Record<string, AlgStatus>>(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : {};
@@ -45,14 +46,28 @@ export function AlgorithmLibrary() {
   const filteredAlgorithms = ALGORITHMS.filter((alg) => {
     const matchesCategory =
       selectedCategory === "ALL" || alg.category === selectedCategory;
+    const matchesVariation = showVariations || !alg.isVariation;
     const term = search.trim().toLowerCase();
     const matchesSearch =
       !term ||
       alg.name.toLowerCase().includes(term) ||
       alg.notation.toLowerCase().includes(term);
 
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesVariation && matchesSearch;
   });
+
+  const hiddenVariationsCount = showVariations
+    ? 0
+    : ALGORITHMS.filter((alg) => {
+        const matchesCategory =
+          selectedCategory === "ALL" || alg.category === selectedCategory;
+        const term = search.trim().toLowerCase();
+        const matchesSearch =
+          !term ||
+          alg.name.toLowerCase().includes(term) ||
+          alg.notation.toLowerCase().includes(term);
+        return matchesCategory && matchesSearch && Boolean(alg.isVariation);
+      }).length;
 
   return (
     <section className="mx-auto max-w-6xl space-y-6 p-6">
@@ -63,6 +78,8 @@ export function AlgorithmLibrary() {
           </h1>
           <p className="text-sm text-slate-500">
             {filteredAlgorithms.length} caso(s) exibido(s)
+            {hiddenVariationsCount > 0 &&
+              ` · ${hiddenVariationsCount} variação(ões) oculta(s)`}
           </p>
         </div>
 
@@ -75,21 +92,36 @@ export function AlgorithmLibrary() {
         />
       </header>
 
-      {/* categoria */}
-      <div className="flex flex-wrap gap-2">
-        {(["ALL", "F2L", "OLL", "PLL"] as const).map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`rounded-xl px-3.5 py-1.5 text-sm font-medium transition ${
-              selectedCategory === cat
-                ? "bg-sky-600 text-white shadow-xs"
-                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            {cat === "ALL" ? "Todos" : cat}
-          </button>
-        ))}
+      {/* categoria e variações */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {(["ALL", "F2L", "OLL", "PLL"] as const).map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`rounded-xl px-3.5 py-1.5 text-sm font-medium transition ${
+                selectedCategory === cat
+                  ? "bg-sky-600 text-white shadow-xs"
+                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              {cat === "ALL" ? "Todos" : cat}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowVariations((prev) => !prev)}
+          aria-pressed={showVariations}
+          className={`rounded-xl border px-3.5 py-1.5 text-sm font-medium transition ${
+            showVariations
+              ? "border-amber-300 bg-amber-50 text-amber-800"
+              : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+          }`}
+        >
+          {showVariations ? "Ocultar variações" : "Mostrar variações"}
+        </button>
       </div>
 
       {/* cards */}
@@ -104,9 +136,17 @@ export function AlgorithmLibrary() {
               className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-slate-300"
             >
               <div className="flex flex-col items-center gap-2">
-                <span className="text-xs font-semibold tracking-wider text-sky-600">
-                  {alg.category}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold tracking-wider text-sky-600">
+                    {alg.category}
+                  </span>
+
+                  {alg.isVariation && (
+                    <span className="rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-700">
+                      Variação
+                    </span>
+                  )}
+                </div>
 
                 <h2 className="text-center text-lg font-semibold text-slate-800">
                   {alg.name}

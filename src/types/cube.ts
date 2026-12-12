@@ -7,6 +7,7 @@ export interface Algorithm {
   name: string;
   category: Category;
   notation: string;
+  isVariation?: boolean;
 }
 
 export interface SolvedRecord {
