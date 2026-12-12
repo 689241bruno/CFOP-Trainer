@@ -1,7 +1,7 @@
 import type { Algorithm } from "../types/cube";
 
 export const ALGORITHMS: Algorithm[] = [
-  /* PLL */
+  /* ----------------- PLL -----------------*/
   {
     id: "pll-aa",
     name: "Aa",
@@ -100,7 +100,7 @@ export const ALGORITHMS: Algorithm[] = [
     notation: "F R U' R' U' R U R' F' R U R' U' R' F R F'",
   },
   {
-    id: "pll-V",
+    id: "pll-v",
     name: "V",
     category: "PLL",
     notation: "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2",
@@ -167,5 +167,147 @@ export const ALGORITHMS: Algorithm[] = [
     notation: "R U R' U' D R2 U' R U' R' U R' U R2 D'",
   },
 
-  /* PLL */
+  /* ----------------- PLL -----------------*/
+
+  /* ----------------- OLL -----------------*/
+  {
+    id: "oll-sune",
+    name: "SUNE",
+    category: "OLL",
+    notation: "R U R' U R U2 R'",
+  },
+  {
+    id: "oll-antisune",
+    name: "ANTI-SUNE",
+    category: "OLL",
+    notation: "R U2 R' U' R U' R'",
+  },
+  {
+    id: "oll-h",
+    name: "H",
+    category: "OLL",
+    notation: "R U R' U R U' R' U R U2 R'",
+  },
+  {
+    id: "oll-pi",
+    name: "Pi",
+    category: "OLL",
+    notation: "R U2 R2 U' R2 U' R2 U2 R",
+  },
+  {
+    id: "oll-t",
+    name: "T",
+    category: "OLL",
+    notation: "Rw U R' U' Rw' F R F'",
+  },
+  {
+    id: "oll-l",
+    name: "L",
+    category: "OLL",
+    notation: "R U2 R D R' U2 R D' R2",
+  },
+  {
+    id: "oll-u",
+    name: "U",
+    category: "OLL",
+    notation: "R2 D R' U2 R D' R' U2 R'",
+  },
+  {
+    id: "oll-t1",
+    name: "T1",
+    category: "OLL",
+    notation: "R U R' U' R' F R F'",
+  },
+  {
+    id: "oll-t2",
+    name: "T2",
+    category: "OLL",
+    notation: "F R U R' U' F'",
+  },
+  {
+    id: "oll-s1",
+    name: "S1",
+    category: "OLL",
+    notation: "Rw' U2 R U R' U Rw",
+  },
+  {
+    id: "oll-s2",
+    name: "S2",
+    category: "OLL",
+    notation: "Rw U2 R' U' R U' Rw'",
+  },
+  {
+    id: "oll-p1",
+    name: "P1",
+    category: "OLL",
+    notation: "R' U' F' U F R",
+  },
+  {
+    id: "oll-p2",
+    name: "P2",
+    category: "OLL",
+    notation: "Fw R U R' U' Fw'",
+  },
+  {
+    id: "oll-p3",
+    name: "P3",
+    category: "OLL",
+    notation: "R' U' F U R U' R' F' R",
+  },
+  {
+    id: "oll-p4",
+    name: "P4",
+    category: "OLL",
+    notation: "S R U R' U' R' F R Fw'",
+  },
+  {
+    id: "oll-e1",
+    name: "E1",
+    category: "OLL",
+    notation: "Rw U R' U' M U R U' R'",
+  },
+  {
+    id: "oll-e2",
+    name: "E2",
+    category: "OLL",
+    notation: "R U R' U' M' U R U' Rw'",
+  },
+  {
+    id: "oll-c1",
+    name: "C1",
+    category: "OLL",
+    notation: "Fw R Fw' U' Rw' U' R U M'",
+  },
+  {
+    id: "oll-c2",
+    name: "C2",
+    category: "OLL",
+    notation: "R' U' R' F R F' U R",
+  },
+  {
+    id: "oll-f1",
+    name: "F1",
+    category: "OLL",
+    notation: "F R' F' R U R U' R'",
+  },
+  {
+    id: "oll-f2",
+    name: "F2",
+    category: "OLL",
+    notation: "R U2 R2 F R F' R U2 R'",
+  },
+  {
+    id: "oll-f3",
+    name: "F3",
+    category: "OLL",
+    notation: "R U R' U' R' F R2 U R' U' F'",
+  },
+  {
+    id: "oll-f4",
+    name: "F4",
+    category: "OLL",
+    notation: "R U R' U R' F R F' R U2 R'",
+  },
+
+  /* ----------------- OLL -----------------*/
 ];
