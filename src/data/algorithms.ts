@@ -32,7 +32,7 @@ export const ALGORITHMS: Algorithm[] = [
     id: "pll-ua",
     name: "Ua",
     category: "PLL",
-    notation: "M2' U M U2 M' U M2'",
+    notation: "M2' U M U2' M' U M2'",
   },
   {
     id: "pll-ua-r",
@@ -86,6 +86,85 @@ export const ALGORITHMS: Algorithm[] = [
     name: "F",
     category: "PLL",
     notation: "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+  },
+  {
+    id: "pll-e",
+    name: "E",
+    category: "PLL",
+    notation: "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+  },
+  {
+    id: "pll-y",
+    name: "Y",
+    category: "PLL",
+    notation: "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+  },
+  {
+    id: "pll-V",
+    name: "V",
+    category: "PLL",
+    notation: "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2",
+  },
+  {
+    id: "pll-ra",
+    name: "Ra",
+    category: "PLL",
+    notation: "R U' R' U' R U R D R' U' R D' R' U2 R'",
+  },
+  {
+    id: "pll-rb",
+    name: "Rb",
+    category: "PLL",
+    notation: "R' U2 R U2 R' F R U R' U' R' F' R2",
+  },
+  {
+    id: "pll-ja",
+    name: "Ja",
+    category: "PLL",
+    notation: "x R2 F R F' R U2 Rw' U Rw U2 x'",
+  },
+  {
+    id: "pll-jb",
+    name: "Jb",
+    category: "PLL",
+    notation: "R U R' F' R U R' U' R' F R2 U' R'",
+  },
+  {
+    id: "pll-na",
+    name: "Na",
+    category: "PLL",
+    notation: "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+  },
+  {
+    id: "pll-nb",
+    name: "Nb",
+    category: "PLL",
+    notation: "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+  },
+
+  {
+    id: "pll-ga",
+    name: "Ga",
+    category: "PLL",
+    notation: "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+  },
+  {
+    id: "pll-gb",
+    name: "Gb",
+    category: "PLL",
+    notation: "D R' U' R U D' R2 U R' U R U' R U' R2",
+  },
+  {
+    id: "pll-gc",
+    name: "Gc",
+    category: "PLL",
+    notation: "R2 U' R U' R U R' U R2 D' U R U' R' D",
+  },
+  {
+    id: "pll-gd",
+    name: "Gd",
+    category: "PLL",
+    notation: "R U R' U' D R2 U' R U' R' U R' U R2 D'",
   },
 
   /* PLL */
